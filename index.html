@@ -473,6 +473,22 @@
       </div>
 
       <div class="grid gap-4">
+        <!-- USDT (RedotPay) -->
+        <div class="reveal rounded-[2rem] bg-white p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-full bg-[#26a17b] text-white grid place-items-center font-extrabold text-xl">₮</div>
+            <div>
+              <h3 class="font-extrabold text-xl" data-i18n="usdt_t">Donate with USDT</h3>
+              <div class="text-sm text-muted">RedotPay · Tron (TRC20)</div>
+            </div>
+          </div>
+          <div id="usdtQr" class="w-40 mx-auto mb-4 [&_svg]:w-full [&_svg]:h-auto"></div>
+          <div class="rounded-2xl bg-sand p-3 flex items-center gap-2">
+            <span class="font-mono text-sm break-all flex-1" dir="ltr">TQwGUKtJQYXbFEkKPfrN8n1GzDPrafgpZs</span>
+            <button class="copy-btn shrink-0 rounded-full bg-night text-white px-4 py-1.5 text-sm font-bold transition" data-copy="TQwGUKtJQYXbFEkKPfrN8n1GzDPrafgpZs"><span data-i18n="copy">Copy</span></button>
+          </div>
+          <p class="text-xs text-coral font-semibold mt-3" data-i18n="usdt_warn">Send USDT on the Tron (TRC20) network only. Minimum 1 USDT.</p>
+        </div>
         <div class="reveal rounded-[2rem] bg-white p-7">
           <div class="w-11 h-11 rounded-full bg-brand-soft text-brand-dark grid place-items-center mb-4">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -657,6 +673,7 @@ const T = {
     don_lead:"We welcome your contributions to support the Rescue Educational Initiative. Transfers go to our Belgian bank account below.",
     bank_title:"Bank Account Details", b_country:"Belgium · Belgian account",
     b_name:"Account Holder", b_bic:"BIC / SWIFT", b_addr:"Bank Address",
+    usdt_t:"Donate with USDT", usdt_warn:"Send USDT on the Tron (TRC20) network only. Minimum 1 USDT.",
     copy:"Copy", copied:"Copied!", copy_all:"Copy all bank details", all_copied:"All bank details copied",
     instr_t:"Donation Instructions",
     instr:"Please use the verified bank details to make your contribution. After completing your transfer, you may contact our technical support team if you need assistance or further information.",
@@ -731,6 +748,7 @@ const T = {
     don_lead:"نرحّب بمساهماتكم لدعم مبادرة إنقاذ التعليمية. يتم التحويل إلى حسابنا البنكي البلجيكي أدناه.",
     bank_title:"بيانات الحساب البنكي", b_country:"بلجيكا · حساب بنكي بلجيكي",
     b_name:"صاحب الحساب", b_bic:"رمز BIC / SWIFT", b_addr:"عنوان البنك",
+    usdt_t:"تبرّع بـ USDT", usdt_warn:"أرسل USDT على شبكة Tron (TRC20) فقط. الحد الأدنى 1 USDT.",
     copy:"نسخ", copied:"تم النسخ!", copy_all:"نسخ كل بيانات البنك", all_copied:"تم نسخ كل بيانات البنك",
     instr_t:"تعليمات التبرّع",
     instr:"يرجى استخدام بيانات الحساب البنكي الموثّقة لتقديم مساهمتك. بعد إتمام التحويل، يمكنك التواصل مع فريق الدعم الفني إذا احتجت إلى مساعدة أو مزيد من المعلومات.",
@@ -875,6 +893,15 @@ function copyText(text){
   const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
   ta.select(); document.execCommand('copy'); ta.remove(); return Promise.resolve();
 }
+
+// qrcode lib is injected async by Loader, so it is ready by window load
+addEventListener('load', () => {
+  if (typeof qrcode === 'undefined') return;
+  const q = qrcode(0, 'M');
+  q.addData('TQwGUKtJQYXbFEkKPfrN8n1GzDPrafgpZs');
+  q.make();
+  document.getElementById('usdtQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+});
 
 document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
   copyText(b.dataset.copy).then(() => {
