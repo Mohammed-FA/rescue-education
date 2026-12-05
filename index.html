@@ -489,6 +489,20 @@
           </div>
           <p class="text-xs text-coral font-semibold mt-3" data-i18n="usdt_warn">Send USDT on the Tron (TRC20) network only. Minimum 1 USDT.</p>
         </div>
+        <!-- PayPal -->
+        <div class="reveal rounded-[2rem] bg-white p-7">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-11 h-11 rounded-full bg-[#003087] text-white grid place-items-center font-extrabold text-xl italic">P</div>
+            <div>
+              <h3 class="font-extrabold text-xl" data-i18n="paypal_t">Donate with PayPal</h3>
+              <div class="text-sm text-muted" dir="ltr">paypal.me/AbdulRahmanAbuSemaan</div>
+            </div>
+          </div>
+          <div id="paypalQr" class="w-40 mx-auto mb-4 [&_svg]:w-full [&_svg]:h-auto"></div>
+          <a href="https://www.paypal.com/paypalme/AbdulRahmanAbuSemaan" target="_blank" rel="noopener" class="w-full inline-flex justify-center items-center gap-2 rounded-full bg-[#ffc439] text-[#003087] py-3.5 font-extrabold transition hover:scale-[1.01]">
+            <span data-i18n="paypal_btn">Pay with PayPal</span>
+          </a>
+        </div>
         <div class="reveal rounded-[2rem] bg-white p-7">
           <div class="w-11 h-11 rounded-full bg-brand-soft text-brand-dark grid place-items-center mb-4">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -673,6 +687,7 @@ const T = {
     don_lead:"We welcome your contributions to support the Rescue Educational Initiative. Transfers go to our Belgian bank account below.",
     bank_title:"Bank Account Details", b_country:"Belgium · Belgian account",
     b_name:"Account Holder", b_bic:"BIC / SWIFT", b_addr:"Bank Address",
+    paypal_t:"Donate with PayPal", paypal_btn:"Pay with PayPal",
     usdt_t:"Donate with USDT", usdt_warn:"Send USDT on the Tron (TRC20) network only. Minimum 1 USDT.",
     copy:"Copy", copied:"Copied!", copy_all:"Copy all bank details", all_copied:"All bank details copied",
     instr_t:"Donation Instructions",
@@ -748,6 +763,7 @@ const T = {
     don_lead:"نرحّب بمساهماتكم لدعم مبادرة إنقاذ التعليمية. يتم التحويل إلى حسابنا البنكي البلجيكي أدناه.",
     bank_title:"بيانات الحساب البنكي", b_country:"بلجيكا · حساب بنكي بلجيكي",
     b_name:"صاحب الحساب", b_bic:"رمز BIC / SWIFT", b_addr:"عنوان البنك",
+    paypal_t:"تبرّع عبر PayPal", paypal_btn:"ادفع عبر PayPal",
     usdt_t:"تبرّع بـ USDT", usdt_warn:"أرسل USDT على شبكة Tron (TRC20) فقط. الحد الأدنى 1 USDT.",
     copy:"نسخ", copied:"تم النسخ!", copy_all:"نسخ كل بيانات البنك", all_copied:"تم نسخ كل بيانات البنك",
     instr_t:"تعليمات التبرّع",
@@ -901,6 +917,10 @@ addEventListener('load', () => {
   q.addData('TQwGUKtJQYXbFEkKPfrN8n1GzDPrafgpZs');
   q.make();
   document.getElementById('usdtQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  const pq = qrcode(0, 'M');
+  pq.addData('https://www.paypal.com/paypalme/AbdulRahmanAbuSemaan');
+  pq.make();
+  document.getElementById('paypalQr').innerHTML = pq.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
 });
 
 document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
