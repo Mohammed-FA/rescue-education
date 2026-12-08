@@ -17,6 +17,19 @@ service cloud.firestore {
         && request.resource.data.donors is int && request.resource.data.donors >= 0;
     }
 
+    // donor self-reports: anyone may file one as "pending"; only the admin reads, approves or rejects
+    match /pledges/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['amount', 'method', 'name', 'note', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.amount is number
+        && request.resource.data.amount >= 1 && request.resource.data.amount <= 100000
+        && request.resource.data.method in ['bank', 'paypal', 'other']
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
     // other settings docs: public read, admin write
     match /settings/{doc} {
       allow read: if true;
