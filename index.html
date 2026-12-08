@@ -240,7 +240,7 @@
     <div class="bg-night/90 p-6"><div class="text-2xl sm:text-3xl md:text-4xl font-extrabold"><span class="counter" data-to="160">0</span></div><div class="text-sm text-white/60 mt-1" data-i18n="stat_students">High school students</div></div>
     <div class="bg-night/90 p-6"><div class="text-2xl sm:text-3xl md:text-4xl font-extrabold"><span class="counter" data-to="4">0</span></div><div class="text-sm text-white/60 mt-1" data-i18n="stat_months">Months — first phase</div></div>
     <div class="bg-night/90 p-6"><div class="text-2xl sm:text-3xl md:text-4xl font-extrabold">$<span class="counter" data-to="20">0</span></div><div class="text-sm text-white/60 mt-1" data-i18n="stat_cost">Per student / month</div></div>
-    <div class="bg-night/90 p-6"><div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-lime">$<span class="counter" data-to="12800">0</span></div><div class="text-sm text-white/60 mt-1" data-i18n="stat_goal">Total funding goal</div></div>
+    <div class="bg-night/90 p-6"><div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-lime">$<span id="heroGoal" class="counter" data-to="12800">0</span></div><div class="text-sm text-white/60 mt-1" data-i18n="stat_goal">Total funding goal</div></div>
   </div>
 </section>
 
@@ -385,7 +385,27 @@
         <div class="absolute -bottom-24 -end-24 w-72 h-72 rounded-full bg-brand/30 blur-3xl"></div>
         <div class="relative">
           <div class="text-sm font-semibold text-white/60 mb-3" data-i18n="goal_label"></div>
-          <div class="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter text-gradient mb-6">$12,800</div>
+          <div class="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter text-gradient mb-6" dir="ltr">$<span id="goalAmt">12,800</span></div>
+          <!-- donations progress (numbers come from progress.json) -->
+          <div id="progress" class="mb-8 rounded-3xl bg-white/5 border border-white/10 p-5 sm:p-6">
+            <div class="flex items-end justify-between gap-4 mb-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-[.18em] text-white/50 mb-1" data-i18n="raised_label">Raised so far</div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-lime" dir="ltr">$<span id="raisedAmt">0</span></div>
+              </div>
+              <div class="text-4xl sm:text-5xl font-extrabold tracking-tighter" dir="ltr"><span id="raisedPct">0</span><span class="text-white/50 text-2xl">%</span></div>
+            </div>
+            <div id="raisedBar" class="relative h-4 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="raisedFill" class="absolute inset-y-0 start-0 rounded-full bg-gradient-to-r from-brand to-lime transition-[width] duration-[1600ms] ease-out" style="width:0"></div>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 text-sm text-white/60 mt-3">
+              <span id="remainingTxt"></span><span id="donorsTxt"></span>
+            </div>
+            <button type="button" class="open-share mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 px-4 py-2 text-sm font-bold transition">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+              <span data-i18n="share_help">Help us reach the goal — share</span>
+            </button>
+          </div>
           <div class="flex flex-wrap items-center gap-2 text-sm font-bold mb-6">
             <span class="rounded-full bg-white/10 px-4 py-2" data-i18n="f1"></span><span class="text-white/40">×</span>
             <span class="rounded-full bg-white/10 px-4 py-2" data-i18n="f2"></span><span class="text-white/40">×</span>
@@ -557,7 +577,7 @@
       <p class="text-xl font-bold my-6" data-i18n="cta_p4"></p>
       <div class="flex flex-wrap gap-3 justify-center mt-10">
         <a href="#donate" class="inline-flex items-center bg-lime text-night font-bold rounded-full px-8 py-4 transition hover:scale-[1.03]" data-i18n="cta_sponsor"></a>
-        <button id="shareBtn" class="inline-flex items-center gap-2 border border-white/30 bg-white/5 backdrop-blur text-white font-bold rounded-full px-8 py-4 transition hover:bg-white/15">
+        <button id="shareBtn" class="open-share inline-flex items-center gap-2 border border-white/30 bg-white/5 backdrop-blur text-white font-bold rounded-full px-8 py-4 transition hover:bg-white/15">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
           <span data-i18n="share"></span>
         </button>
@@ -566,7 +586,7 @@
   </div>
 </section>
 
-<footer class="py-10 text-sm text-muted">
+<footer class="pt-10 pb-28 sm:pb-10 text-sm text-muted">
   <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between items-center gap-4">
     <a href="#top" class="flex items-center gap-2.5 font-extrabold text-night">
       <span class="w-9 h-9 rounded-full bg-night grid place-items-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c6f432" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
@@ -634,6 +654,90 @@
   </div>
 </div>
 
+<!-- ================= SHARE SHEET ================= -->
+<div id="shareModal" class="fixed inset-0 z-[150] hidden items-end sm:items-center justify-center bg-night/70 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div data-lenis-prevent class="bg-white w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-4 mb-2">
+      <h3 id="shareTitle" class="text-2xl font-extrabold tracking-tight" data-i18n="share_title">Help spread the word</h3>
+      <button type="button" id="shareClose" class="w-10 h-10 shrink-0 rounded-full bg-sand hover:bg-night/10 text-2xl leading-none" aria-label="Close">&times;</button>
+    </div>
+    <p class="text-muted mb-6" data-i18n="share_sub">Sharing with people you know can multiply donations. Pick a platform:</p>
+
+    <div id="shareGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-x-3 gap-y-5 mb-6"></div>
+
+    <label class="flex items-start gap-3 rounded-2xl bg-sand p-4 mb-4 cursor-pointer">
+      <input id="shareDetails" type="checkbox" class="mt-1 w-5 h-5 accent-[#10b981] shrink-0">
+      <span><b class="block" data-i18n="share_details">Include the donation accounts</b><span class="text-sm text-muted" data-i18n="share_details_sub">Adds IBAN, USDT and PayPal to the message.</span></span>
+    </label>
+
+    <div class="flex items-center gap-2 rounded-2xl border-2 border-night/10 p-2 ps-4">
+      <span id="shareUrl" class="flex-1 min-w-0 truncate text-sm font-mono text-muted" dir="ltr"></span>
+      <button type="button" id="shareCopy" class="shrink-0 rounded-full bg-night text-white px-5 py-2.5 text-sm font-bold hover:bg-brand-dark transition" data-i18n="share_copy">Copy link</button>
+    </div>
+  </div>
+</div>
+
+<!-- mobile: donate + share bar -->
+<div id="mobileBar" class="sm:hidden fixed bottom-0 inset-x-0 z-[90] bg-white/95 backdrop-blur border-t border-night/10 p-3 flex gap-3 translate-y-full transition-transform duration-300">
+  <button type="button" class="open-share flex-1 rounded-xl border-2 border-night/15 py-3 font-bold" data-i18n="share_short">Share</button>
+  <a href="#donate" class="flex-1 text-center rounded-xl bg-night text-white py-3 font-bold" data-i18n="nav_donate">Donate</a>
+</div>
+
+<!-- ================= ADMIN (open the site with #admin) ================= -->
+<div id="adminModal" class="fixed inset-0 z-[160] hidden items-end sm:items-center justify-center bg-night/70 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="adminTitle" dir="rtl">
+  <div data-lenis-prevent class="font-ar bg-white w-full sm:max-w-lg max-h-[95vh] overflow-y-auto rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl p-6 sm:p-8">
+    <div class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <h3 id="adminTitle" class="text-2xl font-extrabold tracking-tight">لوحة الأدمن — عدّاد التبرعات</h3>
+        <p class="text-muted text-sm mt-1">التغييرات تظهر لكل الزوار فورًا (Firebase).</p>
+      </div>
+      <button type="button" id="adminClose" class="w-10 h-10 shrink-0 rounded-full bg-sand hover:bg-night/10 text-2xl leading-none" aria-label="إغلاق">&times;</button>
+    </div>
+
+    <!-- shown while signed out -->
+    <form id="admLoginForm" class="hidden">
+      <label class="block mb-3"><span class="block text-sm font-bold mb-2">البريد الإلكتروني</span>
+        <input id="admEmail" type="email" autocomplete="username" required class="w-full rounded-2xl border-2 border-night/10 focus:border-brand px-4 py-3 outline-none" dir="ltr"></label>
+      <label class="block mb-5"><span class="block text-sm font-bold mb-2">كلمة المرور</span>
+        <input id="admPass" type="password" autocomplete="current-password" required class="w-full rounded-2xl border-2 border-night/10 focus:border-brand px-4 py-3 outline-none" dir="ltr"></label>
+      <p id="admLoginMsg" class="text-sm font-semibold text-coral mb-3 min-h-[1.25rem]" role="status"></p>
+      <button type="submit" id="admLoginBtn" class="w-full rounded-full bg-night text-white py-4 font-bold hover:bg-brand-dark transition disabled:opacity-50">تسجيل الدخول</button>
+    </form>
+
+    <!-- shown while signed in -->
+    <form id="adminForm" class="hidden">
+
+    <div class="rounded-2xl bg-night text-white p-5 mb-6">
+      <div class="flex justify-between items-end mb-3">
+        <div><div class="text-xs text-white/60">تم جمعه</div><div class="text-2xl font-extrabold text-lime" dir="ltr">$<span id="admRaisedShow">0</span></div></div>
+        <div class="text-3xl font-extrabold" dir="ltr"><span id="admPctShow">0</span>%</div>
+      </div>
+      <div class="h-3 rounded-full bg-white/10 overflow-hidden"><div id="admFill" class="h-full rounded-full bg-gradient-to-l from-brand to-lime transition-[width] duration-500" style="width:0"></div></div>
+      <div class="text-xs text-white/60 mt-2">الهدف: $<span id="admGoalShow">0</span> · المتبقّي: $<span id="admLeftShow">0</span></div>
+    </div>
+
+    <label class="block text-sm font-bold mb-2" for="admAdd">إضافة دفعة جديدة ($)</label>
+    <div class="flex gap-2 mb-5">
+      <input id="admAdd" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 2000" class="flex-1 min-w-0 rounded-2xl border-2 border-night/10 focus:border-brand px-4 py-3 outline-none text-lg font-bold" dir="ltr">
+      <button type="button" id="admAddBtn" class="rounded-2xl bg-brand text-white px-5 font-bold hover:bg-brand-dark transition">+ إضافة</button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <label class="block"><span class="block text-sm font-bold mb-2">الهدف الكلي ($)</span>
+        <input id="admGoal" type="number" min="1" step="any" required class="w-full rounded-2xl border-2 border-night/10 focus:border-brand px-4 py-3 outline-none font-bold" dir="ltr"></label>
+      <label class="block"><span class="block text-sm font-bold mb-2">المجموع الحالي ($)</span>
+        <input id="admRaised" type="number" min="0" step="any" required class="w-full rounded-2xl border-2 border-night/10 focus:border-brand px-4 py-3 outline-none font-bold" dir="ltr"></label>
+      <label class="block col-span-2"><span class="block text-sm font-bold mb-2">عدد المتبرعين</span>
+        <input id="admDonors" type="number" min="0" step="1" required class="w-full rounded-2xl border-2 border-night/10 focus:border-brand px-4 py-3 outline-none font-bold" dir="ltr"></label>
+    </div>
+
+    <p id="admMsg" class="text-sm font-semibold mb-3 min-h-[1.25rem]" role="status"></p>
+    <button type="submit" id="admSave" class="w-full rounded-full bg-night text-white py-4 font-bold hover:bg-brand-dark transition disabled:opacity-50">حفظ ونشر</button>
+    <button type="button" id="admLogout" class="w-full mt-3 text-sm text-muted hover:text-night font-semibold">تسجيل خروج <span id="admWho" dir="ltr"></span></button>
+    </form>
+  </div>
+</div>
+
 <div id="toast"class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-32 bg-night text-white px-6 py-3 rounded-full font-semibold transition-transform duration-300 z-[200] shadow-2xl"></div>
 
 <script>
@@ -675,6 +779,7 @@ const T = {
     goal_p:"This is the amount required to support 160 students over four months, at a cost of $20 per student per month.",
     f1:"160 students", f2:"4 months", f3:"$20 / month",
     goal_strong:"Together, we can give 160 students a new opportunity for learning and hope.",
+    raised_label:"Raised so far", remaining:"${a} still needed", goal_done:"Goal reached — thank you! 🎉", donors:"{n} donors",
     why_eyebrow:"Why Does Your Support Matter?", why_title:'Ambition is there.<br><span class="text-lime">Opportunity is missing.</span>',
     why_lead:"Students in Gaza have not lost their educational opportunities because they lack ambition or the desire to learn. Many have been deprived of regular education because of extremely difficult circumstances.",
     why_help:"Your contribution will help us:",
@@ -703,6 +808,7 @@ const T = {
     cta_p3:"Never underestimate the impact of your contribution. You could be the reason a student continues their education and achieves their dream. Every contribution, no matter its size, can make a meaningful difference in the life of a student waiting for an opportunity to continue learning.",
     cta_p4:"Together, we complete the journey. Together, we build a better future.",
     share:"Share the Initiative", link_copied:"Link copied — thank you for sharing!",
+    share_title:"Help spread the word", share_sub:"Sharing with people you know can multiply donations. Pick a platform:", share_details:"Include the donation accounts", share_details_sub:"Adds IBAN, USDT and PayPal to the message.", share_copy:"Copy link", share_short:"Share", share_more:"More", share_help:"Help us reach the goal — share", share_paste:"Text copied — paste it in {p}", share_msg:"Help sponsor a high school student in Gaza — just $20 a month keeps a student learning. Every share counts 💚", share_acc:"Donation accounts:",
     foot_brand:"Rescue Educational Initiative", foot:"Sponsor a Student. Rescue a Future.",
     pay_btn:"Pay with your banking app", pay_title:"Pay with your banking app",
     pay_sub:"Scan the code — your bank fills in everything for you.",
@@ -751,6 +857,7 @@ const T = {
     goal_p:"هذا هو المبلغ المطلوب لدعم 160 طالبًا لمدة أربعة أشهر، بتكلفة 20 دولارًا لكل طالب شهريًا.",
     f1:"160 طالبًا", f2:"4 أشهر", f3:"20$ شهريًا",
     goal_strong:"معًا نستطيع أن نمنح 160 طالبًا فرصة جديدة للتعلّم والأمل.",
+    raised_label:"تم جمعه حتى الآن", remaining:"متبقٍّ ${a}", goal_done:"تم الوصول للهدف — شكرًا لكم! 🎉", donors:"{n} متبرّع",
     why_eyebrow:"لماذا دعمك مهم؟", why_title:'الطموح موجود.<br><span class="text-lime">الفرصة هي الغائبة.</span>',
     why_lead:"لم يفقد طلاب غزة فرصهم التعليمية بسبب قلة الطموح أو الرغبة في التعلّم، بل حُرم كثير منهم من التعليم المنتظم بسبب ظروف صعبة للغاية.",
     why_help:"ستساعدنا مساهمتك على:",
@@ -779,6 +886,7 @@ const T = {
     cta_p3:"لا تستهِن بأثر مساهمتك؛ فقد تكون السبب في أن يواصل طالب تعليمه ويحقق حلمه. كل مساهمة، مهما كان حجمها، يمكن أن تصنع فرقًا حقيقيًا في حياة طالب ينتظر فرصة لمواصلة التعلّم.",
     cta_p4:"معًا نكمل الطريق. معًا نبني مستقبلًا أفضل.",
     share:"شارك المبادرة", link_copied:"تم نسخ الرابط — شكرًا لمشاركتك!",
+    share_title:"ساعدنا في نشر المبادرة", share_sub:"مشاركتك مع معارفك قد تضاعف التبرعات. اختر منصة:", share_details:"أضف حسابات التبرع", share_details_sub:"يضيف IBAN و USDT و PayPal إلى الرسالة.", share_copy:"نسخ الرابط", share_short:"مشاركة", share_more:"المزيد", share_help:"ساعدنا نوصل للهدف — شارك", share_paste:"تم نسخ النص — الصقه في {p}", share_msg:"ساهم في كفالة طالب ثانوية في غزة — 20$ شهريًا فقط تُبقي طالبًا على مقاعد الدراسة. كل مشاركة تفرق 💚", share_acc:"حسابات التبرع:",
     foot_brand:"مبادرة إنقاذ التعليمية", foot:"اكفل طالبًا. أنقذ مستقبلًا.",
     pay_btn:"ادفع عبر تطبيق البنك", pay_title:"ادفع عبر تطبيق البنك",
     pay_sub:"امسح الرمز — وتطبيق البنك يعبّي كل البيانات عنك.",
@@ -864,6 +972,166 @@ function renderMarquee(){
   document.getElementById('marquee').innerHTML = `<div class="flex gap-10 items-center">${row}</div><div class="flex gap-10 items-center" aria-hidden="true">${row}</div>`;
 }
 
+/* ---------- Firebase: settings/donations doc + admin login ----------
+   Paste the web app config from Firebase console → Project settings → Your apps (it is public by design;
+   firestore.rules is what protects writes). Admin: open the site with #admin. */
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDFkFBLR9l5YokNXafr7-DVoqlx2BvEXFw',
+  authDomain: 'domain-323ca.firebaseapp.com',
+  projectId: 'domain-323ca',
+  storageBucket: 'domain-323ca.firebasestorage.app',
+  messagingSenderId: '694358956366',
+  appId: '1:694358956366:web:45119cb693e0f732f0261f',
+};
+const FB_SDK = 'https://www.gstatic.com/firebasejs/11.0.2/firebase-';
+const fb = FIREBASE_CONFIG.apiKey
+  ? Promise.all([import(FB_SDK + 'app.js'), import(FB_SDK + 'firestore.js')]).then(([A, F]) => {
+      const app = A.initializeApp(FIREBASE_CONFIG), db = F.getFirestore(app);
+      return {app, F, db, ref: F.doc(db, 'settings', 'donations')};
+    })
+  : Promise.reject(new Error('Firebase config is empty'));
+fb.catch(e => console.warn('[firebase]', e.message));
+
+/* ---------- Donations progress ---------- */
+let progress = {goal:12800, raised:0, donors:0}, progressShown = false;
+const pctOf = p => p.goal > 0 ? Math.min(100, p.raised / p.goal * 100) : 0;
+const pctText = pct => pct > 0 && pct < 10 ? pct.toFixed(1).replace(/\.0$/, '') : String(Math.floor(pct));
+
+function animateNum(el, to){
+  const from = +(el.dataset.v || 0), start = performance.now();
+  el.dataset.v = to;
+  const step = now => {
+    const k = Math.min((now - start) / 1400, 1), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function renderProgress(){
+  const {goal, raised, donors} = progress, pct = pctOf(progress);
+  document.getElementById('goalAmt').textContent = fmt(goal);
+  const hg = document.getElementById('heroGoal');
+  hg.dataset.to = goal; if (hg.textContent !== '0') hg.textContent = fmt(goal);
+  document.getElementById('remainingTxt').textContent = raised >= goal ? T[lang].goal_done : T[lang].remaining.replace('{a}', fmt(goal - raised));
+  document.getElementById('donorsTxt').textContent = donors > 0 ? T[lang].donors.replace('{n}', fmt(donors)) : '';
+  document.getElementById('raisedBar').setAttribute('aria-valuenow', Math.round(pct));
+  if (!progressShown) return; // the bar fills once it scrolls into view
+  document.getElementById('raisedFill').style.width = pct + '%';
+  document.getElementById('raisedPct').textContent = pctText(pct);
+  const ra = document.getElementById('raisedAmt');
+  if (+ra.dataset.v !== raised) animateNum(ra, raised);
+}
+new IntersectionObserver((en, obs) => {
+  if (en[0].isIntersecting){ progressShown = true; renderProgress(); obs.disconnect(); }
+}, {threshold:.4}).observe(document.getElementById('progress'));
+
+// live: every visitor sees a new payment the moment the admin saves it
+fb.then(({F, ref}) => F.onSnapshot(ref, snap => {
+  const d = snap.data() || {};
+  progress = {goal:+d.goal || 12800, raised:+d.raised || 0, donors:+d.donors || 0};
+  renderProgress();
+  if (!admDirty) fillAdmin();
+}, e => console.warn('[firebase]', e.code))).catch(() => {});
+
+/* ---------- Admin panel ---------- */
+const adm = id => document.getElementById(id);
+const admModal = adm('adminModal');
+let admDirty = false, authP;
+function admRead(){
+  return {goal:+adm('admGoal').value, raised:+adm('admRaised').value, donors:+adm('admDonors').value};
+}
+function admPreview(){
+  const p = admRead(), pct = pctOf(p);
+  adm('admRaisedShow').textContent = fmt(p.raised || 0);
+  adm('admGoalShow').textContent = fmt(p.goal || 0);
+  adm('admLeftShow').textContent = fmt(Math.max(0, (p.goal || 0) - (p.raised || 0)));
+  adm('admPctShow').textContent = pctText(pct);
+  adm('admFill').style.width = pct + '%';
+}
+function fillAdmin(){
+  adm('admGoal').value = progress.goal; adm('admRaised').value = progress.raised; adm('admDonors').value = progress.donors;
+  admDirty = false; admPreview();
+}
+function admMsg(text, ok){ const m = adm('admMsg'); m.textContent = text; m.className = 'text-sm font-semibold mb-3 min-h-[1.25rem] ' + (ok ? 'text-brand-dark' : 'text-coral'); }
+const AUTH_ERR = {
+  'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة', 'auth/wrong-password':'كلمة المرور غير صحيحة',
+  'auth/user-not-found':'لا يوجد حساب بهذا البريد', 'auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً ثم جرّب',
+  'auth/network-request-failed':'لا يوجد اتصال بالإنترنت',
+};
+const saveErr = e => e.code === 'permission-denied' ? 'هذا الحساب ليس أدمن (راجع firestore.rules)' : 'فشل الحفظ، جرّب مرة ثانية (' + (e.code || e.message) + ')';
+
+// the auth SDK is only downloaded when someone opens #admin
+function getAuth(){
+  return authP ||= fb.then(async ctx => {
+    const Au = await import(FB_SDK + 'auth.js'), auth = Au.getAuth(ctx.app);
+    Au.onAuthStateChanged(auth, u => {
+      adm('admLoginForm').classList.toggle('hidden', !!u);
+      adm('adminForm').classList.toggle('hidden', !u);
+      adm('admWho').textContent = u ? '(' + u.email + ')' : '';
+      if (u){ fillAdmin(); admMsg('', true); adm('admAdd').focus(); } else adm('admEmail').focus();
+    });
+    return {...ctx, Au, auth};
+  });
+}
+function openAdmin(){
+  admModal.classList.replace('hidden', 'flex');
+  getAuth().catch(() => {
+    adm('admLoginForm').classList.remove('hidden');
+    adm('admLoginMsg').textContent = 'Firebase غير مُعدّ بعد: ضع FIREBASE_CONFIG في index.html';
+  });
+}
+function closeAdmin(){
+  admModal.classList.replace('flex', 'hidden');
+  if (location.hash === '#admin') history.replaceState(null, '', location.pathname + location.search);
+}
+adm('admLoginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  adm('admLoginBtn').disabled = true; adm('admLoginMsg').textContent = '';
+  try {
+    const {Au, auth} = await getAuth();
+    await Au.signInWithEmailAndPassword(auth, adm('admEmail').value.trim(), adm('admPass').value);
+    adm('admPass').value = '';
+  } catch(err){ adm('admLoginMsg').textContent = AUTH_ERR[err.code] || 'فشل تسجيل الدخول (' + (err.code || err.message) + ')'; }
+  finally { adm('admLoginBtn').disabled = false; }
+});
+adm('admLogout').addEventListener('click', () => getAuth().then(({Au, auth}) => Au.signOut(auth)));
+adm('adminForm').addEventListener('input', e => { if (e.target.id !== 'admAdd') admDirty = true; admPreview(); });
+
+// a payment is an atomic increment, so two admins adding at once never overwrite each other
+adm('admAddBtn').addEventListener('click', async () => {
+  const a = Math.round(+adm('admAdd').value * 100) / 100;
+  if (!(a > 0)) return admMsg('اكتب مبلغ الدفعة أولاً', false);
+  adm('admAddBtn').disabled = true; admMsg('جاري الإضافة…', true);
+  try {
+    const {F, ref} = await fb;
+    // goal rides along so the very first write already passes the rules' goal check
+    await F.setDoc(ref, {goal:progress.goal, raised:F.increment(a), donors:F.increment(1), updatedAt:F.serverTimestamp()}, {merge:true});
+    adm('admAdd').value = '';
+    admMsg(`تمت إضافة $${fmt(a)} ✓`, true);
+  } catch(err){ admMsg(saveErr(err), false); }
+  finally { adm('admAddBtn').disabled = false; }
+});
+adm('adminForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = admRead();
+  if (!(d.goal > 0) || !(d.raised >= 0) || !Number.isInteger(d.donors) || d.donors < 0) return admMsg('تأكد من الأرقام', false);
+  adm('admSave').disabled = true; admMsg('جاري الحفظ…', true);
+  try {
+    const {F, ref} = await fb;
+    await F.setDoc(ref, {...d, updatedAt:F.serverTimestamp()}, {merge:true});
+    admDirty = false;
+    admMsg(`تم الحفظ ✓ — ${pctText(pctOf(d))}% من الهدف`, true);
+  } catch(err){ admMsg(saveErr(err), false); }
+  finally { adm('admSave').disabled = false; }
+});
+adm('admAdd').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); adm('admAddBtn').click(); } });
+adm('adminClose').addEventListener('click', closeAdmin);
+admModal.addEventListener('click', e => { if (e.target === admModal) closeAdmin(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && admModal.classList.contains('flex')) closeAdmin(); });
+const checkAdmin = () => { if (location.hash === '#admin') openAdmin(); };
+addEventListener('hashchange', checkAdmin);
+checkAdmin();
+
 const HTML_KEYS = new Set(['hero_price']);
 function applyLang(){
   const html = document.documentElement;
@@ -877,7 +1145,7 @@ function applyLang(){
   document.querySelectorAll('span[data-n]').forEach(el => el.textContent = studentsLabel(+el.dataset.n));
   document.getElementById('langBtn').textContent = T[lang].lang_switch;
   document.title = T[lang].doc_title;
-  renderCalc(); renderMarquee();
+  renderCalc(); renderMarquee(); renderProgress();
 }
 
 document.getElementById('langBtn').addEventListener('click', () => {
@@ -1036,11 +1304,91 @@ document.getElementById('payDownload').addEventListener('click', () => {
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
 });
 
-document.getElementById('shareBtn').addEventListener('click', () => {
-  const data = {title: document.title, text: T[lang].cta_p2, url: location.href};
-  if (navigator.share) navigator.share(data).catch(() => {});
-  else copyText(location.href).then(() => showToast(T[lang].link_copied));
+/* ---------- Share sheet ---------- */
+const shareModal = document.getElementById('shareModal');
+const SHARE_URL = location.origin + location.pathname; // no #admin / query in shared links
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const svgI = (body, extra = '') => `<svg width="26" height="26" viewBox="0 0 24 24" ${extra}>${body}</svg>`;
+const ST = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+// url(u, t): u = encoded link, t = encoded message. textless: the platform takes only a link, so the message is copied for pasting.
+// appOnly: no web share link exists, so copy the message and open the app/site.
+const SHARE_TARGETS = [
+  {en:'WhatsApp', ar:'واتساب', bg:'#25d366', url:(u,t) => `https://wa.me/?text=${t}%20${u}`,
+   icon:svgI('<path d="M3.5 20.5 4.8 16A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.3c.2 3.3 3.3 6.4 6.6 6.6l1-1.4-2-1-.9.9c-1-.5-2.2-1.6-2.7-2.7l.9-.9-1-2z" fill="currentColor" stroke="none"/>', ST)},
+  {en:'Facebook', ar:'فيسبوك', bg:'#1877f2', textless:true, url:u => `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+   icon:svgI('<path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/>', 'fill="currentColor"')},
+  {en:'Messenger', ar:'ماسنجر', bg:'#0084ff', textless:true,
+   url:u => IS_MOBILE ? `fb-messenger://share/?link=${u}` : `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+   icon:svgI('<path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2z"/><path fill="#0084ff" d="m6.5 14 5-5.3 2.6 2.7 4.4-2.7-5 5.3-2.6-2.7z"/>')},
+  {en:'Instagram', ar:'انستغرام', bg:'linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)', appOnly:'https://www.instagram.com/',
+   icon:svgI('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>', ST)},
+  {en:'LinkedIn', ar:'لينكد إن', bg:'#0a66c2', textless:true, url:u => `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+   icon:svgI('<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>', 'fill="currentColor"')},
+  {en:'Text message', ar:'رسالة نصية', bg:'#4285f4', url:(u,t) => `sms:?&body=${t}%20${u}`,
+   icon:svgI('<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="3"/>', ST)},
+  {en:'X', ar:'X', bg:'#000', url:(u,t) => `https://x.com/intent/post?text=${t}&url=${u}`,
+   icon:svgI('<path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.2 7H1.7l8-9.2L1.3 2h7l4.9 6.4zm-1.2 18h1.9L7.4 4H5.4z"/>', 'fill="currentColor"')},
+  {en:'Telegram', ar:'تيليغرام', bg:'#229ed9', url:(u,t) => `https://t.me/share/url?url=${u}&text=${t}`,
+   icon:svgI('<path d="M21.5 3.5 2.5 11l6 2.2L18 6.5l-7.5 8.2V20l3.4-3.6 4.1 3.1z"/>', 'fill="currentColor"')},
+  {en:'Email', ar:'البريد الإلكتروني', bg:'#3c4043', url:(u,t) => `mailto:?subject=${encodeURIComponent(document.title)}&body=${t}%0A%0A${u}`,
+   icon:svgI('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', ST)},
+  {en:'Snapchat', ar:'سناب شات', bg:'#fffc00', fg:'#111', textless:true, url:u => `https://www.snapchat.com/scan?attachmentUrl=${u}`,
+   icon:svgI('<path d="M12 2.5c3.3 0 5.5 2.4 5.5 5.6v2.6l1.8-.6c.6 0 .9.6.4 1l-2.3 1.2c.6 2.2 2.2 3.6 4.1 4.2-.3.8-1.6 1-2.6 1.2-.3.6-.2 1.3-.9 1.3-1.2 0-2-.4-3.3.6-1 .8-1.7 1.4-2.7 1.4s-1.7-.6-2.7-1.4c-1.3-1-2.1-.6-3.3-.6-.7 0-.6-.7-.9-1.3-1-.2-2.3-.4-2.6-1.2 1.9-.6 3.5-2 4.1-4.2L4.3 11.1c-.5-.4-.2-1 .4-1l1.8.6V8.1c0-3.2 2.2-5.6 5.5-5.6z"/>', 'fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"')},
+  {en:'TikTok', ar:'تيك توك', bg:'#000', appOnly:'https://www.tiktok.com/',
+   icon:svgI('<path d="M16.5 3c.4 2.3 1.9 3.8 4 4v3.2c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3.3a2.8 2.8 0 1 0 2.8 2.7V3z"/>', 'fill="currentColor"')},
+];
+const MORE_TARGET = {more:true, en:'More', ar:'المزيد', bg:'#e5e7eb', fg:'#111',
+  icon:svgI('<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>', 'fill="currentColor"')};
+
+function shareMessage(){
+  let msg = T[lang].share_msg;
+  if (document.getElementById('shareDetails').checked) msg += [
+    '', '', T[lang].share_acc,
+    `IBAN: ${BANK.iban} (${BANK.holder}, BIC ${BANK.bic})`,
+    'USDT (TRC20): TQwGUKtJQYXbFEkKPfrN8n1GzDPrafgpZs',
+    'PayPal: paypal.me/AbdulRahmanAbuSemaan',
+  ].join('\n');
+  return msg;
+}
+function renderShareGrid(){
+  const targets = navigator.share ? [...SHARE_TARGETS, MORE_TARGET] : SHARE_TARGETS;
+  document.getElementById('shareGrid').innerHTML = targets.map((p, i) => `
+    <button type="button" data-i="${i}" class="group flex flex-col items-center gap-2 text-center text-sm font-semibold">
+      <span class="w-14 h-14 rounded-full grid place-items-center shadow-sm transition group-hover:scale-110" style="background:${p.bg};color:${p.fg || '#fff'}">${p.icon}</span>
+      <span class="leading-tight">${p[lang] || p.en}</span>
+    </button>`).join('');
+  document.querySelectorAll('#shareGrid button').forEach(b => b.addEventListener('click', () => shareTo(targets[+b.dataset.i])));
+}
+function shareTo(p){
+  const msg = shareMessage(), full = msg + '\n\n' + SHARE_URL;
+  if (p.more) return navigator.share({title: document.title, text: msg, url: SHARE_URL}).catch(() => {});
+  if (p.appOnly){
+    copyText(full).then(() => showToast(T[lang].share_paste.replace('{p}', p[lang])));
+    return window.open(p.appOnly, '_blank', 'noopener');
+  }
+  if (p.textless) copyText(full).then(() => showToast(T[lang].share_paste.replace('{p}', p[lang])));
+  const link = p.url(encodeURIComponent(SHARE_URL), encodeURIComponent(msg));
+  if (/^(sms|mailto|fb-messenger):/.test(link)) location.href = link;
+  else window.open(link, '_blank', 'noopener,width=640,height=640');
+}
+function openShare(){
+  renderShareGrid();
+  document.getElementById('shareUrl').textContent = SHARE_URL.replace(/^https?:\/\//, '');
+  shareModal.classList.replace('hidden', 'flex');
+}
+const closeShare = () => shareModal.classList.replace('flex', 'hidden');
+document.querySelectorAll('.open-share').forEach(b => b.addEventListener('click', openShare));
+document.getElementById('shareClose').addEventListener('click', closeShare);
+shareModal.addEventListener('click', e => { if (e.target === shareModal) closeShare(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShare(); });
+document.getElementById('shareCopy').addEventListener('click', () => {
+  const withDetails = document.getElementById('shareDetails').checked;
+  copyText(withDetails ? shareMessage() + '\n\n' + SHARE_URL : SHARE_URL).then(() => showToast(T[lang].link_copied));
 });
+
+// mobile bottom bar shows once the hero is scrolled past
+const mobileBar = document.getElementById('mobileBar');
+addEventListener('scroll', () => mobileBar.classList.toggle('translate-y-full', scrollY < 500), {passive:true});
 
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('nav-solid', window.scrollY > 60);

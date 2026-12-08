@@ -1,0 +1,26 @@
+rules_version = '2';
+// Paste into Firebase console → Firestore Database → Rules, then Publish.
+// Admin = the Authentication user with this email (emails are unique in Firebase Auth).
+// shortcut: matching by email breaks if that user is deleted and someone re-registers it; switch to the User UID then.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@gmail.com';
+    }
+
+    // public counter: anyone reads, only the admin writes, and only sane numbers
+    match /settings/donations {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.goal is number && request.resource.data.goal > 0
+        && request.resource.data.raised is number && request.resource.data.raised >= 0
+        && request.resource.data.donors is int && request.resource.data.donors >= 0;
+    }
+
+    // other settings docs: public read, admin write
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin() && doc != 'donations'; // rules OR together: keep donations' checks unbypassable
+    }
+  }
+}
